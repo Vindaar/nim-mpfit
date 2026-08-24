@@ -280,7 +280,8 @@ proc fit*[T](userFunc: FuncProto[T],
               else: toMpConfigStruct(MpConfig())
   var mpCfgPtr = if config.isSome: mpCfg.addr
                  else: nil
-  let status = mpfit(f, m, n, p[0].addr, mboundsPtr, mpCfgPtr, cast[pointer](addr(vars)), addr(res))
+  discard mpfit(f, m, n, p[0].addr, mboundsPtr, mpCfgPtr,
+                cast[pointer](addr(vars)), addr(res))
   result = (p, res.assignResult)
 
 when isMainModule:
@@ -322,7 +323,7 @@ when isMainModule:
              5.40507,1.5787588E+01,1.6520903E+01,
              1.5971818E+01,4.7668524E+00,4.9337711E+00,
              8.7348375E+00]
-      ey = newSeqWith[float](10, 0.2)
+      ey = newSeqWith(10, 0.2)
       p = @[1.0, 1.0, 1.0]
       pactual = @[4.7, 0.0, 6.2]
     let (pRes, res) = fit[float](fsquare, p, x, y, ey)

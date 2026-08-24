@@ -13,7 +13,7 @@
  */
 
 /* Main mpfit library routines (double precision) 
-   $Id: mpfit.c,v 1.24 2013/04/23 18:37:38 craigm Exp $
+   $Id$
  */
 
 #include <stdio.h>
@@ -442,7 +442,7 @@ int mpfit(mp_func funct, int m, int npar,
   ldfjac = m;
   mp_malloc(diag, double, npar);
   mp_malloc(wa1, double, npar);
-  mp_malloc(wa2, double, npar);
+  mp_malloc(wa2, double, m); /* Maximum usage is "m" in mpfit_fdjac2() */
   mp_malloc(wa3, double, npar);
   mp_malloc(wa4, double, m);
   mp_malloc(ipvt, int, npar);
@@ -1134,7 +1134,10 @@ int mp_fdjac2(mp_func funct,
     }
 
     /* Skip parameters already done by user-computed partials */
-    if (dside && dsidei == 3) continue;
+    if (dside && dsidei == 3) {
+      ij += m; /* still need to advance fjac pointer */
+      continue;
+    }
 
     temp = x[ifree[j]];
     h = eps * fabs(temp);
@@ -1194,7 +1197,7 @@ int mp_fdjac2(mp_func funct,
       if (! debug ) {
 	/* Non-debug path for speed */
 	for (i=0; i<m; i++, ij++) {
-	  fjac[ij] = (fjac[ij] - wa[i])/(2*h); /* fjac[i+m*j] */
+	  fjac[ij] = (wa2[ij] - wa[i])/(2*h); /* fjac[i+m*j] */
 	}
       } else {
 	/* Debug path for correctness */

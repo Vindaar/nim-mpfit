@@ -32,7 +32,7 @@
  */
 
 /* Test routines for mpfit library
-   $Id: testmpfit.c,v 1.7 2012/01/23 14:52:14 irby Exp $
+   $Id$
 */
 
 #include "mpfit.h"
@@ -99,7 +99,7 @@ int linfunc(int m, int n, double *p, double *dy, double **dvec, void *vars)
   ey = v->ey;
 
   for (i=0; i<m; i++) {
-    f = p[0] - p[1]*x[i];     /* Linear fit function; note f = a - b*x */
+    f = p[0] + p[1]*x[i];     /* Linear fit function; note f = a + b*x */
     dy[i] = (y[i] - f)/ey[i];
   }
 

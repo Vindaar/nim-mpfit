@@ -21,7 +21,7 @@
 import math
 
 const
-  MPFIT_VERSION* = "1.3"
+  MPFIT_VERSION* = "1.5"
 
 ##  Definition of a parameter constraint structure
 
@@ -182,9 +182,24 @@ const
 
 ##  External function prototype declarations
 
-proc mpfit*(funct: mp_func; m: cint; npar: cint; xall: ptr cdouble; pars: ptr mp_par;
-            config: ptr mp_config; private_data: pointer; result: ptr mp_result): cint {.
-    cdecl, importc: "mpfit", dynlib: "libmpfit.so".}
+when defined(mpfitSystemLib):
+  const mpfitLib =
+    when defined(windows): "mpfit.dll"
+    elif defined(macosx): "libmpfit.dylib"
+    else: "libmpfit.so(|.0)"
+
+  proc mpfit*(funct: mp_func; m: cint; npar: cint; xall: ptr cdouble;
+              pars: ptr mp_par; config: ptr mp_config; private_data: pointer;
+              result: ptr mp_result): cint {.cdecl, importc: "mpfit",
+      dynlib: mpfitLib.}
+else:
+  {.compile: "c_src/mpfit.c".}
+  when not defined(windows):
+    {.passL: "-lm".}
+
+  proc mpfit*(funct: mp_func; m: cint; npar: cint; xall: ptr cdouble;
+              pars: ptr mp_par; config: ptr mp_config; private_data: pointer;
+              result: ptr mp_result): cint {.cdecl, importc: "mpfit".}
 ##  C99 uses isfinite() instead of finite()
 
 # when defined(__STDC_VERSION__) and __STDC_VERSION__ >= 199901:

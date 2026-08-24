@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: stable
+      - name: Run bundled cMPFIT tests
+        run: nimble test
+      - name: Compile and run the example
+        run: nim c -r --path:src examples/linear_fit.nim

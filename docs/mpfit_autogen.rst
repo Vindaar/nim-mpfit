@@ -10,7 +10,7 @@ signature:
 
 .. code:: nim
 
-   proc fit*[T](f: FuncProto[T], pS: openArray[T], x, y, ey: openArray[T]): (seq[T], mp_result) =
+   proc fit*[T](f: FuncProto[T], pS: openArray[T], x, y, ey: openArray[T]): (seq[T], MpResult) =
 
 the first argument is a user defined function (see below), the following
 arguments are:

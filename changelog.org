@@ -1,3 +1,8 @@
+* v0.3.0
+- update the bundled cMPFIT source to version 1.5
+- compile cMPFIT as part of the Nim package by default
+- add a deterministic linear-fit test and CI for stable Nim 2
+
 * v0.2.1
 - remove the default printing of the status code returned by
   ~mpfit~. Better if users just investigate manually using ~MpResult.status~.

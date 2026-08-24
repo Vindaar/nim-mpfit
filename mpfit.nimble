@@ -1,6 +1,6 @@
 # Package
 
-version       = "0.2.1"
+version       = "0.3.0"
 author        = "Sebastian Schmidt"
 description   = "Wrapper for the cMPFIT non-linear least squares fitting library (Levenberg-Marquardt)"
 license       = "MIT"
@@ -42,3 +42,6 @@ task docs, "Generate HTML docs using the Org file":
   for f in files:
     let fname = f.basename & ".html"
     mvFile fname, "docs/" & $fname
+
+task test, "Run the test suite":
+  exec "nim c -r --path:src tests/test_mpfit.nim"
